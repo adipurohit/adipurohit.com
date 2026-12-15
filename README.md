@@ -4,7 +4,8 @@ Personal site for Aditya Purohit. Plain HTML and CSS, no build step.
 
 ## Files
 
-- `index.html`: page content
+- `index.html`: landing page
+- `portfolio/`: maker portfolio page and its images
 - `styles.css`: styles, with automatic dark mode
 - `favicon.svg`: tab icon
 - `llms.txt`: plain-text summary for AI crawlers and assistants

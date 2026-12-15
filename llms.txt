@@ -12,6 +12,10 @@ Adi builds hardware and software for systems that sense, reason, and act in the 
 - Research intern with a Georgia Tech Create-X startup for over a year, working on computer vision with YOLO detection models in Python.
 - Controls intern at Temple Allen Industries, working with ROS on Linux.
 - Co-designed a flight data recorder PCB for Duke Aero, with Rev 1 boards sent to fabrication in December 2026.
+- Built Project ReArm, a spine-inspired flexible robot arm made entirely from a salvaged 3D printer and printed parts, and used it for STEM outreach at an elementary school.
+- CAD and Design Lead for FTC robotics team Rocket Robotics 22565, which won an award for its robot. Started his middle school's robotics and engineering club after being turned away from FLL teams for being "too new."
+- Eagle Scout and former Senior Patrol Leader. Built a 16-foot trailhead sign with 3D-printed letters at Chinmaya Mission for his Eagle project.
+- Founded his high school's Toastmasters Youth Leadership Program, the first in his county.
 - Built the sensors and electronics for a drone-mounted biosample container in Duke's EGR 101, including a custom carrier board milled in-house.
 - Sandra Lee Heyman Foundation Class 5 Fellow.
 
@@ -25,6 +29,9 @@ Adi builds hardware and software for systems that sense, reason, and act in the 
 
 ## Projects
 
+- [Project ReArm](https://adipurohit.com/portfolio/): A flexible, spine-inspired robot arm built from a broken 3D printer his teacher was about to throw away. Twenty 3D-printed conical "vertebrae" (45° inner pitch for support-free printing, 60° outer pitch for contact at full tilt), driven by three salvaged stepper motors pulling fishing-line tendons. Stands 14 inches tall and bends up to 90° in any direction. Adi rewired the printer's Cartesian motor setup into an independent delta configuration, designed the PLA enclosure, power backplate, motor housing and touchscreen mount in CAD, and sized the tendon line from the motor's 44 N·cm holding torque. Everything except the string is 3D printed. He demonstrated it to kids at an elementary school RoboFest. The full build log is in his maker portfolio.
+- [Synopta AI](https://adipurohit.com/portfolio/#more): Early weapon detection startup in Georgia Tech's Create-X program. Adi helped build AI models that detect concealed weapons on camera, using Python, PostgreSQL, and Next.js.
+
 - [TASCopilot](https://adipurohit.com/#work): An LLM assistant that unifies the scientific tools neutron scattering researchers use at NIST NCNR. Built on a federated plugin architecture with MCP and RAG. Read-only by design, so the AI never touches instrument control. This reflects a safety-first approach to deploying AI on real lab equipment.
 - [Duke Aero Black Box](https://github.com/adipurohit/DukeAeroBlackBox): A flight data recorder PCB for Duke Aero's aircraft, designed in KiCad with a teammate.
 - [Biosample Drone](https://adipurohit.com/#work): A drone-mounted saliva sample container built by a four-person team (ABCDr1) for Duke EGR 101. Adi built the sample box sensors and electronics and designed the custom KiCad carrier board.
@@ -32,7 +39,7 @@ Adi builds hardware and software for systems that sense, reason, and act in the 
 ## Skills
 
 - AI and software: Python, large language models, Model Context Protocol (MCP), retrieval-augmented generation (RAG), agent workflows, computer vision (YOLO), Linux
-- Robotics and hardware: Robot Operating System (ROS), controls, PCB design and layout (KiCad), PCB milling, sensor integration, embedded systems
+- Robotics and hardware: Robot Operating System (ROS), controls, stepper motors and G-code, Marlin firmware, CAD and 3D printing, PCB design and layout (KiCad), PCB milling, sensor integration, embedded systems
 - Domains: physical AI, robotics, edge ML, scientific instrumentation, neutron scattering
 
 ## Interests
@@ -52,4 +59,5 @@ Adi builds hardware and software for systems that sense, reason, and act in the 
 - Email: contact.adi.purohit@gmail.com
 - GitHub: https://github.com/adipurohit
 - LinkedIn: https://www.linkedin.com/in/aditya-purohit-adi
+- Maker portfolio: https://adipurohit.com/portfolio/
 - Resume: https://adipurohit.com/resume.pdf

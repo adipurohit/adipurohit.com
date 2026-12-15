@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maker Portfolio · Aditya Purohit</title>
+  <meta name="description" content="Things Adi Purohit has built and the stories behind them: Project ReArm, a spine-inspired robot arm made from a broken 3D printer, plus robotics, Eagle Scout, and side builds.">
+  <meta property="og:title" content="Maker Portfolio · Aditya Purohit">
+  <meta property="og:description" content="Project ReArm and other builds, with sketches, failures, and fixes.">
+  <meta property="og:image" content="https://adipurohit.com/portfolio/img/rearm-08-final.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="journal">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="mark" href="/">AP</a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="#rearm">ReArm</a>
+        <a href="#more">More builds</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <p class="eyebrow">Maker portfolio</p>
+      <h1 class="serif">Things I've built, and how they went</h1>
+      <p class="lede">In third grade I tried to build a car out of cardboard, straws, and a motor from a hand fan. It never drove. I've been chasing that car ever since: first with a 3D printer I begged my parents for (for about four years), then with robotics teams, and now with circuit boards and code.</p>
+      <p class="note">this page is the long version. the short one is <a href="/">back home</a></p>
+    </section>
+
+    <!-- Project ReArm -->
+    <section id="rearm" class="wrap section">
+      <h2>Featured build · Fall 2025</h2>
+      <h3 class="serif big">Project ReArm</h3>
+      <p class="dek">A flexible robot arm, built from a 3D printer my teacher told me to throw away. Everything is 3D printed except the string.</p>
+
+      <dl class="specs">
+        <div><dt>Height</dt><dd>14 in</dd></div>
+        <div><dt>Segments</dt><dd>20 printed "vertebrae"</dd></div>
+        <div><dt>Bend</dt><dd>Up to 90° any direction</dd></div>
+        <div><dt>Motors</dt><dd>3 salvaged steppers</dd></div>
+      </dl>
+
+      <figure class="photo tilt-l">
+        <img src="img/rearm-08-final.jpg" alt="The finished ReArm: a white segmented spine-like arm rising from a white base with a touchscreen" width="858" height="1144" loading="lazy">
+        <figcaption>The finished arm, mid-bend. <span class="hand">it works!!</span></figcaption>
+      </figure>
+
+      <div class="step">
+        <p class="step-num">01 · The start</p>
+        <h4>A printer headed for the trash</h4>
+        <p>To my teacher, this broken 3D printer was a lost cause. I asked if I could keep it for an outreach project instead. I pulled out the stepper motors and electronics and started thinking about what would be fun to design and fun to use.</p>
+        <figure class="photo">
+          <img src="img/rearm-01-teardown.jpg" alt="A disassembled 3D printer frame with its control board and power supply exposed" width="1000" height="1333" loading="lazy">
+          <figcaption>Teardown day. The frame said "Sidewinder." It was not going to wind again.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <p class="step-num">02 · The idea</p>
+        <h4>Better than a normal robot arm</h4>
+        <p>I wanted a cheap, slightly quirky way to get beginners into robotics. A standard fixed-angle arm felt boring, since I'd already built plenty of those for competitions. So I tried a flexible one. I sketched what had to fit inside the base from the sides and the top, then wrapped it all in one shell. The name comes from reusing parts, and I hoped it would rejuvenate some interest in robotics.</p>
+        <figure class="photo tilt-r">
+          <img src="img/rearm-02-sketches.jpg" alt="Notebook page of hand sketches planning the motor layout and base enclosure" width="1000" height="1333" loading="lazy">
+          <figcaption>Page 23 of my notebook. Messy, but every box on here made it into the final build.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <p class="step-num">03 · Power</p>
+        <h4>Getting the switch to fit</h4>
+        <p>The power switch adds a ground, and the voltage selector keeps the board safe from whatever is coming out of the wall. My first backplate was a test piece. The selector screwed in perfectly. The switch hole was too small. Version two was taller, wider, and had looser tolerances, and it worked. I twisted the wires behind the selector to keep things tidy.</p>
+        <figure class="photo wide">
+          <img src="img/rearm-03-power.jpg" alt="Two versions of a printed backplate with a red power switch and voltage selector" width="624" height="234" loading="lazy">
+          <figcaption>3A: almost. 3B: yes.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <p class="step-num">04 · Casing</p>
+        <h4>Measure twice, print once</h4>
+        <p>The PLA casing used a lot of filament, so I put the work into the CAD and kept a backup plan ready. It printed right the first time (thankfully). I made the backplate a separate piece, so a future upgrade means reprinting one small part instead of the whole box. I didn't have tools to measure the power supply's screw holes, so I estimated and left generous side tolerances to slide it into line.</p>
+        <figure class="photo wide">
+          <img src="img/rearm-04-casing.jpg" alt="CAD render of the casing next to a photo of the printed casing with electronics inside" width="601" height="273" loading="lazy">
+          <figcaption>CAD on the left, real life on the right.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <p class="step-num">05 · Motor housing</p>
+        <h4>Version one snapped</h4>
+        <div class="split">
+          <div>
+            <p>The first motor housing had weak standoffs that wiggled and snapped off. The screw holes were too small and warped the plate when tightened, and the motors had too much room to move.</p>
+            <p>The fix: I extended the standoffs up to the center cable hole for more surface area, moved the screws inward, and made the top standoffs one millimeter shorter. Now the top plate clamps the motors in place.</p>
+            <p class="aside"><span class="hand">fun fact</span> That morning I cut my hand on a gearbox prototype at 7 AM, which woke me up fast. That evening it opened again while I installed these motors. The red circle in 5C is my blood on the housing. Sweat and tears not pictured. (I cleaned it.)</p>
+          </div>
+          <figure class="photo">
+            <img src="img/rearm-05-motor-housing.jpg" alt="CAD iterations of the motor housing and a photo with a small spot circled in red" width="456" height="660" loading="lazy">
+            <figcaption>5A broke, 5B fixed it, 5C has a little extra of me in it.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="step">
+        <p class="step-num">06 · The spine</p>
+        <h4>Inspired by a poster at the doctor's office</h4>
+        <p>I got the idea from a spine diagram in a waiting room. Each vertebra moves only a couple of degrees, but together they give you your full range of motion. I designed nested cones: 45° on the inside so they print without supports, 60° on the outside for more contact at full tilt. I tested the idea with about two feet of fishing line from my Scout survival kit before printing the rest.</p>
+        <p>Three strings run through the stack. Pull one and the arm leans that way. Pull two and it bends between them. I also rewired the printer's motors with scrap wire, so each one gets its own port and moves on its own through G-code.</p>
+        <figure class="photo wide">
+          <img src="img/rearm-06-vertebrae.jpg" alt="CAD of a conical vertebra segment, sliced cones on a print bed, and the first stacked prototype" width="575" height="334" loading="lazy">
+          <figcaption>From CAD to slicer to a wobbly first stack.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <p class="step-num">07 · Screen + firmware</p>
+        <h4>The board fought back</h4>
+        <p>I printed an angled touchscreen mount for easier viewing and wiring. Then I spent a long time inside the firmware. Marlin runs on C, so I figured I could flash my own Arduino-based version. The board was more locked down than I expected. After a firmware update the screen talks to the board, and the arm runs from a simple touch interface. Next step: send G-code live from an external controller.</p>
+        <figure class="photo">
+          <img src="img/rearm-07-screen.jpg" alt="CAD of the screen holder, firmware code, and the touchscreen running on the finished base" width="471" height="533" loading="lazy">
+          <figcaption>Screen mount, a lot of code, and the payoff in 7D.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <p class="step-num">08 · The math</p>
+        <h4>Making sure the string never snaps</h4>
+        <p>Kids would mash every button at once, so the line had to survive. The motor is a 1703HS168A: 5 mm shaft, 44 N·cm holding torque. From T = Fr, the max pull is 44 N·cm ÷ 0.5 cm = 88 N. I chose 30 lb fishing line, rated for about 134 N. Opposing motors partly cancel each other, so no string sees more than 88 N.</p>
+        <div class="calc"><span>T = F · r</span><span>F = 44 N·cm ÷ 0.5 cm = 88 N</span><span>88 N &lt; 134 N <span class="hand">✓ safe</span></span></div>
+      </div>
+
+      <div class="step">
+        <p class="step-num">09 · Showtime</p>
+        <h4>RoboFest</h4>
+        <p>I took ReArm to a RoboFest at a local elementary school. Kids kept walking up to ask, "What's that?" and everyone wanted a turn on the touchscreen. My favorite line to say all afternoon: "This whole thing was made on a 3D printer, except the string." We talked about using an arm like this to grab things in tight spaces, or for more flexible prosthetics.</p>
+        <blockquote class="pull">I wanted them to see you don't need a lot of money to build something cool, and that engineering is a way to express yourself, not only wires and code.</blockquote>
+      </div>
+    </section>
+
+    <!-- Other builds -->
+    <section id="more" class="wrap section">
+      <h2>More builds &amp; stories</h2>
+
+      <div class="cards">
+        <article class="card">
+          <p class="card-tag">AI · Georgia Tech Create-X</p>
+          <h4>Synopta AI</h4>
+          <p>In 9th grade biology, a gun threat put our school in lockdown. Sitting in the dark, I took apart a broken mouse dongle to calm down, and the copper traces inside got me hooked on electronics. Later, that day pushed me toward Synopta, a Create-X startup working on early weapon detection. I helped build AI models that spot concealed weapons on camera, and I taught myself PostgreSQL, Next.js, and Python frameworks along the way.</p>
+        </article>
+
+        <article class="card">
+          <p class="card-tag">Robotics · FTC Team 22565</p>
+          <h4>Rocket Robotics</h4>
+          <p>In middle school, FLL teams turned me down for being "too new." So I started my own robotics and engineering club in 8th grade. In high school I joined our FTC team, became CAD and design lead, and we won an award for our robot. One season we were low on funding, so we built a gravity-actuated claw that still got the job done.</p>
+        </article>
+
+        <article class="card">
+          <p class="card-tag">Eagle Scout project</p>
+          <h4>A 16-foot trailhead sign</h4>
+          <p>For my Eagle project I built a 16-foot trailhead sign for the hiking trails at Chinmaya Mission, with large 3D-printed letters. It brought together two communities I've been part of for years, Scouts and Chinmaya Mission. Most of the work was not the building. It was months of planning and coordinating volunteers.</p>
+        </article>
+
+        <article class="card">
+          <p class="card-tag">3D printing · for Grandma</p>
+          <h4>Small fixes at home</h4>
+          <p>Some of my favorite prints are the small ones: pill dispensers that get around childproof lids for my grandmother, and a holder for her lotion bottle. I also helped keep my school's 3D printers running so other students could print their ideas.</p>
+        </article>
+
+        <article class="card">
+          <p class="card-tag">Community garden</p>
+          <h4>Engineering the weeds</h4>
+          <p>Our community garden plot is ten years old. The weeds always won, until I put the effort in the right places: burlap to block weeds, a tilted compost wagon for faster loading, and a battery-powered pump on the water tank for deeper watering with less water.</p>
+        </article>
+
+        <article class="card">
+          <p class="card-tag">Leadership</p>
+          <h4>Toastmasters Youth Leadership Program</h4>
+          <p>I didn't make the debate team the first time I tried out. I studied gestures, pacing, and tone, and made it the next year. Then I founded my school's Toastmasters Youth Leadership Program, the first in the county. At our first meeting, one student could barely say her name. By the end she was debating school policy.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section contact">
+      <h2>Say hi</h2>
+      <p>Want to see a build in person, or talk about one? I'm always up for it.</p>
+      <a class="big-link" href="mailto:contact.adi.purohit@gmail.com">contact.adi.purohit@gmail.com</a>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>© <span id="year">2026</span> Aditya Purohit</span>
+    <a href="/">← Back to home</a>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
