@@ -1,16 +1,27 @@
 # Aditya Purohit
 
-> Aditya "Adi" Purohit is an Electrical and Computer Engineering student at Duke University (Class of 2030) and a guest researcher at the NIST Center for Neutron Research. He works across the full stack of physical systems: custom PCB design, embedded electronics, and LLM-based research software built for real scientific instruments.
+> Aditya "Adi" Purohit is an Electrical and Computer Engineering student at Duke University (Class of 2030) and a guest researcher at the NIST Center for Neutron Research. He works across the full stack of physical systems: custom PCB design, robot controls, computer vision, and LLM-based research software built for real scientific instruments.
 
-Adi builds hardware and software for systems that sense, reason, and act in the physical world. Before finishing his first year at Duke, he has built an AI research tool at a national lab, designed flight hardware for a collegiate aerospace team, and built sensing electronics for a drone sample-collection system.
+Adi builds hardware and software for systems that sense, reason, and act in the physical world. He started research at NIST as a high school intern in 2025 and has continued as a guest researcher through his first year at Duke. Along the way he has done computer vision research with a Georgia Tech startup, robot controls work in industry, and flight hardware design for a collegiate aerospace team.
 
 ## Highlights
 
-- Guest researcher at the NIST Center for Neutron Research (NCNR), a U.S. national lab user facility.
+- Guest researcher at the NIST Center for Neutron Research (NCNR), a U.S. national lab user facility, since August 2025. Joined NIST through the Summer High School Intern Program (SHIP).
 - Designed and built TASCopilot, an LLM workflow system for neutron scattering experiments on the BT-7 triple-axis spectrometer.
+- CHRNS Outreach and Research Experience Intern at NIST (2026).
+- Research intern with a Georgia Tech Create-X startup for over a year, working on computer vision with YOLO detection models in Python.
+- Controls intern at Temple Allen Industries, working with ROS on Linux.
 - Co-designed a flight data recorder PCB for Duke Aero, with Rev 1 boards sent to fabrication in December 2026.
 - Built the sensors and electronics for a drone-mounted biosample container in Duke's EGR 101, including a custom carrier board milled in-house.
-- Comfortable from schematic to model: PCB layout in KiCad, embedded hardware, and modern LLM tooling (Model Context Protocol, retrieval-augmented generation, agent workflows).
+- Sandra Lee Heyman Foundation Class 5 Fellow.
+
+## Experience
+
+- NIST Center for Neutron Research: Guest Researcher (Aug 2025 to present), CHRNS Outreach and Research Experience Intern (Jun 2026 to present), SHIP Intern (Jun to Aug 2025). Applications of large language models and AI to neutron scattering, using LLMs and the Model Context Protocol.
+- AI Research at Georgia Tech: Research Intern with a Create-X startup (Sep 2024 to Jan 2026). Python and YOLO object detection.
+- Temple Allen Industries: Controls Intern (Sep to Dec 2025). Robot Operating System (ROS) and Linux.
+- Montgomery County Council, Maryland: Intern (Jun 2024 to Jul 2025).
+- Sandra Lee Heyman Foundation: Class 5 Fellow (Dec 2023 to Jul 2025).
 
 ## Projects
 
@@ -20,9 +31,9 @@ Adi builds hardware and software for systems that sense, reason, and act in the 
 
 ## Skills
 
-- Hardware: PCB design and layout (KiCad), PCB milling, sensor integration, embedded systems
-- AI and software: LLM workflow design, Model Context Protocol (MCP), retrieval-augmented generation (RAG), plugin architectures, research tooling
-- Domains: physical AI, robotics, embedded systems, edge ML, scientific instrumentation
+- AI and software: Python, large language models, Model Context Protocol (MCP), retrieval-augmented generation (RAG), agent workflows, computer vision (YOLO), Linux
+- Robotics and hardware: Robot Operating System (ROS), controls, PCB design and layout (KiCad), PCB milling, sensor integration, embedded systems
+- Domains: physical AI, robotics, edge ML, scientific instrumentation, neutron scattering
 
 ## Interests
 
@@ -33,6 +44,7 @@ Adi builds hardware and software for systems that sense, reason, and act in the 
 ## Education
 
 - Duke University, B.S.E. in Electrical and Computer Engineering, expected 2030
+- Richard Montgomery High School, Rockville, Maryland, IB student
 
 ## Contact
 
