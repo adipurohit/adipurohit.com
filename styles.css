@@ -258,3 +258,10 @@ h2 {
   .feature { grid-template-columns: 1fr; }
   .feature img { height: 240px; }
 }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.pair .photo { max-width: none; margin-left: 0; margin-right: 0; }
+.log { margin: 0 0 6px; padding-left: 20px; }
+.log li { margin-bottom: 10px; }
+.log b { font-weight: 600; }
+@media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }

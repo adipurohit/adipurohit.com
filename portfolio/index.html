@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Maker Portfolio · Aditya Purohit</title>
-  <meta name="description" content="Things Adi Purohit has built and the stories behind them: Project ReArm, a spine-inspired robot arm made from a broken 3D printer, plus robotics, Eagle Scout, and side builds.">
+  <meta name="description" content="Things Adi Purohit has built and the stories behind them: Project ReArm, a spine-inspired robot arm made from a broken 3D printer, a 3-day FTC robot rebuild, plus Eagle Scout and side builds.">
   <meta property="og:title" content="Maker Portfolio · Aditya Purohit">
   <meta property="og:description" content="Project ReArm and other builds, with sketches, failures, and fixes.">
   <meta property="og:image" content="https://adipurohit.com/portfolio/img/rearm-08-final.jpg">
@@ -21,7 +21,8 @@
       <nav>
         <a href="/">Home</a>
         <a href="#rearm">ReArm</a>
-        <a href="#more">More builds</a>
+        <a href="#robotics">Robotics</a>
+        <a href="#more">More</a>
       </nav>
     </div>
   </header>
@@ -144,6 +145,78 @@
       </div>
     </section>
 
+    <!-- Robotics rebuild -->
+    <section id="robotics" class="wrap section">
+      <h2>Robotics · Winter break 2025</h2>
+      <h3 class="serif big">Apollo → Artemis</h3>
+      <p class="dek">Our FTC robot qualified for states, but it barely fit inside the size limit. I rebuilt it over winter break, from December 23 to 26.</p>
+
+      <dl class="specs">
+        <div><dt>Team</dt><dd>Rocket Robotics 22565</dd></div>
+        <div><dt>My role</dt><dd>CAD &amp; design lead</dd></div>
+        <div><dt>Sprint</dt><dd>3 days of CAD + printing</dd></div>
+        <div><dt>Awards</dt><dd>Inspire III, twice</dd></div>
+      </dl>
+
+      <figure class="photo wide tilt-r">
+        <img src="img/robot-06-artemis.jpg" alt="The rebuilt FTC robot Artemis on a tile floor, with metal side shields, intake wheels, and a driver hub beside it" width="1400" height="1050" loading="lazy">
+        <figcaption>Artemis, ready for the next qualifier. <span class="hand">smaller, faster, sturdier</span></figcaption>
+      </figure>
+
+      <div class="step">
+        <p class="step-num">01 · The problem</p>
+        <h4>One hole too wide</h4>
+        <p>We put in about 8 hours a week all season and built a robot that qualified us for states. But Apollo sat right at the 18-inch size limit, and we had less than two weeks until the next qualifier on January 11. The fix sounded small: shorten the center braces by one hole, from 264 mm to 240 mm. In practice, every part inside the robot had to be redesigned and reprinted. If I waited until school started, the team would get one week to rebuild, program, and practice. So I took it on over break.</p>
+        <figure class="photo">
+          <img src="img/robot-01-teardown.jpg" alt="The robot taken apart into pieces on a blanket on the floor" width="900" height="1200" loading="lazy">
+          <figcaption>Day one: Apollo, in pieces, on the living room floor.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <p class="step-num">02 · Frame + motor caps</p>
+        <h4>Building the new platform</h4>
+        <p>We didn't have any 9-hole channels, so I built 240 mm channels out of shorter channels and quad blocks. That gave us about an inch of clearance. The slimmer frame meant the motor caps no longer fit, so I redesigned them to fit a standard goBILDA motor and published the model online for other teams.</p>
+        <div class="pair">
+          <figure class="photo">
+            <img src="img/robot-02-motor-cap.jpg" alt="A freshly printed gray ring-shaped motor cap on a wooden table" width="900" height="1020" loading="lazy">
+            <figcaption>The new motor cap, fresh off the printer.</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="img/robot-04-frame.jpg" alt="The rebuilt aluminum robot frame with the intake wheels mounted" width="900" height="1200" loading="lazy">
+            <figcaption>The new frame with 9-hole center channels.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="step">
+        <p class="step-num">03 · Everything inside</p>
+        <h4>Three days of CAD</h4>
+        <p>Once the frame was done, I modeled and printed every part that sits inside it in three days, so our programmer would still have the rest of break to work. A teammate designed the new intake ramp. For each part I had to balance the space available, the material, and how much force it would take in a match.</p>
+        <figure class="photo wide">
+          <img src="img/robot-05-cad-parts.jpg" alt="Six CAD renders: an indexer floor plate, curved retaining walls, a scoop-shaped spoon, a top brace, a perforated skid plate, and a mounting bracket" width="1260" height="840" loading="lazy">
+          <figcaption>Top: indexer floor, retaining walls, the spoon. Bottom: top brace with a camera servo slot, skid plate, a mount.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <p class="step-num">04 · The change log</p>
+        <h4>Small fixes that added up</h4>
+        <p>I kept a change log for the team so anyone could see what changed, why, and whether it would need to change again. A few favorites:</p>
+        <ul class="log">
+          <li><b>The spoon.</b> Apollo used a 6000 RPM motor to move balls into the shooter, which spun them unpredictably and stole power. I replaced it with a servo-driven scoop shaped around the ball. No extra spin, faster cycles, one less motor.</li>
+          <li><b>Faster intake.</b> I swapped the 312 RPM intake motor for a 435 RPM one. More angular momentum means balls go up the ramp faster.</li>
+          <li><b>Real side shields.</b> The store sold us 1/32" metal labeled 1/16". The new shields are actual 1/16" sheet. My dad and I cut them with an angle grinder and files, and I measured every hole off the goBILDA pattern.</li>
+          <li><b>Brakes.</b> Other robots kept shoving us around. I wedged servos into the side channels to push cam-driven brake pads down. Hot glue on the pads adds grip, and rubber bands pull them back up.</li>
+          <li><b>Cosmo.</b> Our camera used to sit at a fixed angle. Now it rides on a servo in the new top brace, so it can swivel to read AprilTags. <span class="hand">he's very cute</span></li>
+        </ul>
+        <figure class="photo">
+          <img src="img/robot-03-cap-installed.jpg" alt="Close-up of the intake wheels on the robot with a red wire bundle" width="900" height="1200" loading="lazy">
+          <figcaption>The new intake, up close.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- Other builds -->
     <section id="more" class="wrap section">
       <h2>More builds &amp; stories</h2>
@@ -158,7 +231,7 @@
         <article class="card">
           <p class="card-tag">Robotics · FTC Team 22565</p>
           <h4>Rocket Robotics</h4>
-          <p>In middle school, FLL teams turned me down for being "too new." So I started my own robotics and engineering club in 8th grade. In high school I joined our FTC team, became CAD and design lead, and we won an award for our robot. One season we were low on funding, so we built a gravity-actuated claw that still got the job done.</p>
+          <p>In middle school, FLL teams turned me down for being "too new." So I started my own robotics and engineering club in 8th grade. In high school I joined our FTC team, became CAD and design lead, and we won the Inspire III award twice. One season we were low on funding, so we built a gravity-actuated claw that still got the job done. <a class="text-link" href="#robotics">See the rebuild ↑</a></p>
         </article>
 
         <article class="card">
