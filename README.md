@@ -7,6 +7,7 @@ Personal site for Aditya Purohit. Plain HTML and CSS, no build step.
 - `index.html`: page content
 - `styles.css`: styles, with automatic dark mode
 - `favicon.svg`: tab icon
+- `llms.txt`: plain-text summary for AI crawlers and assistants
 - `resume.pdf`: add your resume here so the Resume button works
 
 ## Deploy

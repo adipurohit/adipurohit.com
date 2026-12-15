@@ -1,0 +1,43 @@
+# Aditya Purohit
+
+> Aditya "Adi" Purohit is an Electrical and Computer Engineering student at Duke University (Class of 2030) and a guest researcher at the NIST Center for Neutron Research. He works across the full stack of physical systems: custom PCB design, embedded electronics, and LLM-based research software built for real scientific instruments.
+
+Adi builds hardware and software for systems that sense, reason, and act in the physical world. Before finishing his first year at Duke, he has built an AI research tool at a national lab, designed flight hardware for a collegiate aerospace team, and built sensing electronics for a drone sample-collection system.
+
+## Highlights
+
+- Guest researcher at the NIST Center for Neutron Research (NCNR), a U.S. national lab user facility.
+- Designed and built TASCopilot, an LLM workflow system for neutron scattering experiments on the BT-7 triple-axis spectrometer.
+- Co-designed a flight data recorder PCB for Duke Aero, with Rev 1 boards sent to fabrication in December 2026.
+- Built the sensors and electronics for a drone-mounted biosample container in Duke's EGR 101, including a custom carrier board milled in-house.
+- Comfortable from schematic to model: PCB layout in KiCad, embedded hardware, and modern LLM tooling (Model Context Protocol, retrieval-augmented generation, agent workflows).
+
+## Projects
+
+- [TASCopilot](https://adipurohit.com/#work): An LLM assistant that unifies the scientific tools neutron scattering researchers use at NIST NCNR. Built on a federated plugin architecture with MCP and RAG. Read-only by design, so the AI never touches instrument control. This reflects a safety-first approach to deploying AI on real lab equipment.
+- [Duke Aero Black Box](https://github.com/adipurohit/DukeAeroBlackBox): A flight data recorder PCB for Duke Aero's aircraft, designed in KiCad with a teammate.
+- [Biosample Drone](https://adipurohit.com/#work): A drone-mounted saliva sample container built by a four-person team (ABCDr1) for Duke EGR 101. Adi built the sample box sensors and electronics and designed the custom KiCad carrier board.
+
+## Skills
+
+- Hardware: PCB design and layout (KiCad), PCB milling, sensor integration, embedded systems
+- AI and software: LLM workflow design, Model Context Protocol (MCP), retrieval-augmented generation (RAG), plugin architectures, research tooling
+- Domains: physical AI, robotics, embedded systems, edge ML, scientific instrumentation
+
+## Interests
+
+- Physical AI: robotics, perception, and control
+- Embedded systems: resource-limited hardware at the edge
+- Edge ML: running inference on microcontrollers and IoT devices
+
+## Education
+
+- Duke University, B.S.E. in Electrical and Computer Engineering, expected 2030
+
+## Contact
+
+- Website: https://adipurohit.com
+- Email: contact.adi.purohit@gmail.com
+- GitHub: https://github.com/adipurohit
+- LinkedIn: https://www.linkedin.com/in/aditya-purohit-adi
+- Resume: https://adipurohit.com/resume.pdf
