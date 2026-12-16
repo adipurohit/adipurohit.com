@@ -52,6 +52,7 @@
 
   function show() {
     var p = cur.photos[i];
+    img.classList.remove('swap'); void img.offsetWidth; img.classList.add('swap');
     img.src = P + p[0];
     img.alt = p[1];
     cap.textContent = p[1];
