@@ -27,6 +27,7 @@
         <a class="opt" href="/">Home</a>
         <a href="#rearm">ReArm</a>
         <a href="#biosample">Drone box</a>
+        <a class="opt" href="#blackbox">Black box</a>
         <a href="#robotics">Robotics</a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode">
@@ -163,7 +164,7 @@
 
       <dl class="specs">
         <div><dt>Client</dt><dd>Duke Health RSiCC</dd></div>
-        <div><dt>My role</dt><dd>Electronics &amp; tracking</dd></div>
+        <div><dt>My role</dt><dd>Electronics Lead</dd></div>
         <div><dt>Brains</dt><dd>ESP32 + SIM7080G</dd></div>
         <div><dt>Limits</dt><dd>8×8×4 in, 1.5 kg, $100</dd></div>
       </dl>
@@ -185,7 +186,8 @@
             <li>The electronics architecture: picking the ESP32, the SIM7080G cellular and GPS board, the sensors, and the switches</li>
             <li>Every circuit, from the first breadboard to the hand-soldered board to the milled KiCad board</li>
             <li>Battery power and USB-C charging, sized to fit the box</li>
-            <li>Getting data off the box over LTE-M with Caden, and the board's firmware</li>
+            <li>Getting data off the box over LTE-M, debugged with Caden</li>
+            <li>Writing the rev 2 firmware, including its self-test and wiring diagnostics</li>
             <li>Telling Dai what space, mounts, and openings the electronics needed in every prototype</li>
           </ul>
         </div>
@@ -289,13 +291,13 @@
         <h4>A battery you never have to take out</h4>
         <p>The box has to run for a whole flight with no cable, and a family or clinic has to recharge it without opening the electronics bay. I built the power chain from three small boards: a single lithium cell in a holder, a USB-C charging board, and a converter that brings the cell up to the 5 V the carrier board expects. That 5 V comes in on its own header at the top of the board, so the battery pack unplugs in one move.</p>
         <p>Dai built the Prototype 4 bay around the exact footprint of each power part: the cell holder at 75 × 21 × 21 mm, the USB-C charger at 28 × 18 mm, and the converter at 37 × 18 mm. The cellular and GPS antennas mount on the outside of the shell through M5 screw holes, which keeps the signal out of the insulated box.</p>
-        <p>The firmware can report battery percentage too: a resistor divider into one of the ESP32's analog pins, scaled from 3.3 V (empty) to 4.2 V (full).</p>
+        <p>The box also reports its own battery level. A resistor divider feeds the cell voltage into one of the ESP32's analog pins, the firmware scales it from 3.3 V (empty) to 4.2 V (full), and the clinic dashboard shows it as a percentage next to temperature and location.</p>
       </div>
 
       <div class="step">
         <p class="step-num">08 · Firmware</p>
         <h4>A board that tells you what's wrong</h4>
-        <p>Debugging the modem by hand taught me that a silent failure costs hours. So the rev 2 firmware runs a checklist every time it starts and prints PASS, WARN, or FAIL for each step: limit switches, both temperature probes, modem, SIM, signal, network, GPS, data, server, and upload. A failed step names what to check next, like the SIM's data plan or the antenna.</p>
+        <p>Debugging the modem by hand taught me that a silent failure costs hours. So I wrote the rev 2 firmware to run a checklist every time it starts and prints PASS, WARN, or FAIL for each step: limit switches, both temperature probes, modem, SIM, signal, network, GPS, data, server, and upload. A failed step names what to check next, like the SIM's data plan or the antenna.</p>
         <ul class="log">
           <li><b>Two probes, auto-detected.</b> Each TC74 sensor sits on its own I2C bus. The code scans every address the chip can use, so swapping in a different probe needs no code change.</li>
           <li><b>Eight fields per upload.</b> Sample temperature, second temperature, latitude, longitude, battery, speed, cell signal, and all four limit switches packed into one number.</li>
@@ -331,6 +333,58 @@
         </figure>
       </div>
 
+    </section>
+
+    <!-- Black box -->
+    <section id="blackbox" class="wrap section">
+      <h2>Duke Aero · Fall 2026</h2>
+      <h3 class="serif big">The Black Box</h3>
+      <p class="dek">A flight data recorder that keeps logging even if the aircraft loses power. Mitch and I own the PCB.</p>
+
+      <dl class="specs">
+        <div><dt>Brain</dt><dd>STM32G0B1</dd></div>
+        <div><dt>Storage</dt><dd>microSD (SPI)</dd></div>
+        <div><dt>Backup</dt><dd>½ AA cell, ~38 h</dd></div>
+        <div><dt>Board</dt><dd>4 layers, 53 × 29 mm</dd></div>
+      </dl>
+
+      <figure class="photo wide">
+        <img src="img/bb-01-board.png" alt="KiCad view of the black box board: a small 4-layer PCB with an STM32 microcontroller, crystal, microSD socket, power circuitry, LEDs, a button, and test points" width="1400" height="821" loading="lazy">
+        <figcaption>The Rev 1 layout. Red is top copper, blue is bottom, and the shaded areas are copper pours.</figcaption>
+      </figure>
+
+      <div class="step">
+        <p class="step-num">01 · The job</p>
+        <h4>Record everything, even when things go wrong</h4>
+        <p>The black box listens to the serial stream from ALETHEIA, our flight computer, and writes it to a microSD card. If the aircraft's power drops, it switches to its own ½ AA lithium cell and keeps logging. It mounts in a machined aluminum box next to our tracker, so the data survives a bad landing.</p>
+      </div>
+
+      <div class="step">
+        <p class="step-num">02 · Design changes</p>
+        <h4>What we changed after the first review</h4>
+        <ul class="log">
+          <li><b>Bigger microcontroller.</b> We moved from an STM32G031 to an STM32G0B1 for more pins, and to match the chip the team's other boards use.</li>
+          <li><b>microSD instead of flash.</b> More capacity, and anyone can read the logs by plugging the card into a laptop.</li>
+          <li><b>Smarter power.</b> The board runs from the flight computer's 3.3 V first. A buck-boost converter and power mux switch to the backup cell only when that power is lost, so the cell isn't drained on every flight.</li>
+        </ul>
+      </div>
+
+      <div class="step">
+        <p class="step-num">03 · The math</p>
+        <h4>How long it lasts, and whether it blinks</h4>
+        <p>The board draws about 30 mA normally and 150 mA at peak, so the backup cell keeps it logging for about 38 hours. The harder question was the switchover itself: when flight power drops, the 3.3 V rail has to stay up until the mux swaps to the battery. Our analysis shows about 440 µs of margin, so the logger never resets mid-write.</p>
+        <figure class="photo wide">
+          <img src="img/bb-02-closeup.png" alt="Close-up of the top copper layer: the STM32 in a 48-pin package, a crystal above it, the microSD socket at left, status LEDs, a button, and a 5-pin header" width="1100" height="843" loading="lazy">
+          <figcaption>Up close: the STM32 (U1), its crystal (Y1), and the microSD slot (J2) it logs to.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <p class="step-num">04 · What's next</p>
+        <h4>Bring-up, then a test flight</h4>
+        <p>Rev 1 is ordered and on its way. Our design review flagged two things to watch at bring-up: the inductor value in the schematic didn't match the part in our library, and the backup cell's peak current is lower than what microSD writes can demand, so we may add bulk capacitance. Bench, logging, power-loss, and vibration tests run January to February 2027, ahead of a March test flight.</p>
+        <p class="aside">Team: Mitch and I designed the PCB. Alex ordered the boards, and Dominic is designing the enclosure.</p>
+      </div>
     </section>
 
     <!-- Robotics rebuild -->

@@ -15,6 +15,14 @@
         ['bio-08-poster.jpg', 'Our final poster for the Duke Health client.']
       ]
     },
+    blackbox: {
+      title: 'Black Box Flight Recorder',
+      link: '/portfolio/#blackbox',
+      photos: [
+        ['bb-01-board.png', 'The Rev 1 layout in KiCad: 4 layers, 53.3 × 29.2 mm. Red is top copper, blue is bottom.'],
+        ['bb-02-closeup.png', 'Up close: the STM32G0B1 (U1), its crystal (Y1), and the microSD slot (J2) it logs to.']
+      ]
+    },
     artemis: {
       title: 'Apollo → Artemis',
       link: '/portfolio/#robotics',
