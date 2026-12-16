@@ -225,7 +225,17 @@
       <div class="step">
         <p class="step-num">05 · The final board</p>
         <h4>A milled carrier board that fits the box</h4>
-        <p>For the final prototype I designed a carrier board in KiCad and had it milled at Duke. It holds the ESP32, the SIM7080G, the temperature sensor, limit switch, and LED connections, runs on battery with no USB, and mounts in the electronics bay Dai built into Prototype 4. I kept the main boards removable on purpose. That paid off when the Foundry ran out of ESP32s, because we could move the same boards between prototypes instead of buying new ones.</p>
+        <p>For the final prototype I designed a carrier board in KiCad and had it milled at Duke. Milling meant one copper layer, so I routed every trace on the bottom side and bridged the one crossing with a short top-side jumper. My earlier autorouted version used 98 vias and over 300 track segments. Rev 2 does the same job with 2 vias and 72 segments.</p>
+        <p>The ESP32 DevKitC sits in the middle. An 8-pin header on the left takes the SIM7080G board. On the right, two 4-pin sockets take the temperature probes, each on its own pair of I2C pins with 4.7 kΩ pull-ups, and an 8-pin socket takes up to four limit switches, each with its own ground. Power comes in on a 5 V header at the top. The board runs on battery with no USB and mounts in the electronics bay Dai built into Prototype 4.</p>
+        <figure class="photo wide">
+          <img src="img/bio-09-kicad-board.png" alt="KiCad view of the rev2 carrier board: an ESP32 DevKitC footprint in the center, a SIM7080G header on the left, temperature and limit switch connectors on the right, blue bottom-copper traces, and the silkscreen text Designed by Adi Purohit" width="1400" height="1295" loading="lazy">
+          <figcaption>The rev 2 carrier board in KiCad. Blue is bottom copper. The red link is the one top-side jumper. <span class="hand">yes, I signed it</span></figcaption>
+        </figure>
+        <figure class="photo wide">
+          <img src="img/bio-10-kicad-closeup.png" alt="Close-up of the board's right side: two temperature probe sockets labeled TEMP1 and TEMP2 with 3V3, GND, SDA, and SCL pins, pull-up resistors, and the limit switch socket, next to the ESP32's labeled GPIO pins" width="1000" height="1073" loading="lazy">
+          <figcaption>Up close: each temperature probe gets its own SDA and SCL pins and a pair of pull-up resistors, with the limit switches below.</figcaption>
+        </figure>
+        <p>I kept the main boards removable on purpose. That paid off when the Foundry ran out of ESP32s, because we could move the same boards between prototypes instead of buying new ones.</p>
         <figure class="photo wide">
           <img src="img/bio-07-board.jpg" alt="The ESP32, SIM7080G board, battery holder, and wiring on an orange 3D-printed mount" width="1200" height="693" loading="lazy">
           <figcaption>The final electronics on their printed mount: ESP32, SIM7080G, battery, and the drawer switch.</figcaption>
@@ -244,7 +254,7 @@
         </ul>
         <figure class="photo">
           <img src="img/bio-08-poster.jpg" alt="The team's final poster titled Drone-Mounted Saliva Sample Container, with sections on the problem, workflow, design, testing, and results" width="724" height="708" loading="lazy">
-          <figcaption>Our final poster. I wrote the electronics, tracking, and web app sections.</figcaption>
+          <figcaption>Our final poster. I wrote the electronics and tracking sections.</figcaption>
         </figure>
       </div>
 
