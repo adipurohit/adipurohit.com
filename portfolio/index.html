@@ -23,6 +23,7 @@
       <nav>
         <a href="/">Home</a>
         <a href="#rearm">ReArm</a>
+        <a href="#biosample">Drone box</a>
         <a href="#robotics">Robotics</a>
         <a href="#more">More</a>
       </nav>
@@ -150,6 +151,103 @@
         <p>I took ReArm to a RoboFest at a local elementary school. Kids kept walking up to ask, "What's that?" and everyone wanted a turn on the touchscreen. My favorite line to say all afternoon: "This whole thing was made on a 3D printer, except the string." We talked about using an arm like this to grab things in tight spaces, or for more flexible prosthetics.</p>
         <blockquote class="pull">I wanted them to see you don't need a lot of money to build something cool, and that engineering is a way to express yourself, not only wires and code.</blockquote>
       </div>
+    </section>
+
+    <!-- Biosample drone (EGR 101) -->
+    <section id="biosample" class="wrap section">
+      <h2>EGR 101 · Fall 2026 · Team ABCDr1</h2>
+      <h3 class="serif big">The Biosample Drone Box</h3>
+      <p class="dek">A drone-mounted container that keeps saliva samples cold, tracks itself over cellular, and tells a clinic where it is. I owned the electronics.</p>
+
+      <dl class="specs">
+        <div><dt>Client</dt><dd>Duke Health RSiCC</dd></div>
+        <div><dt>My role</dt><dd>Electronics &amp; tracking</dd></div>
+        <div><dt>Brains</dt><dd>ESP32 + SIM7080G</dd></div>
+        <div><dt>Limits</dt><dd>8×8×4 in, 1.5 kg, $100</dd></div>
+      </dl>
+
+      <figure class="photo wide tilt-l">
+        <img src="img/bio-01-final.jpg" alt="The final orange 3D-printed container with a tapered nose, an open lid showing the electronics, and a black cellular antenna" width="1200" height="900" loading="lazy">
+        <figcaption>Prototype 4, the final box. <span class="hand">that antenna is my fault</span></figcaption>
+      </figure>
+
+      <div class="step">
+        <p class="step-num">01 · The problem</p>
+        <h4>Getting samples from a patient to a lab, by air</h4>
+        <p>Dr. Karin Reuter-Rice's lab at Duke Health studies concussions in children using saliva samples. Today a van drives out to collect each sample, which can mean a 70-minute round trip per home. Our job was a drone-mounted container that could replace that trip.</p>
+        <p>The box had to fit within 8 × 8 × 4 inches, weigh under 1.5 kg, cost under $100 in parts, and keep samples at 4 °C or colder for 90 minutes. A family had to be able to load it from a QR code, and the clinic needed to see where it was and whether it was still cold.</p>
+        <p>We were a team of four. Dai led the structure and CAD, Brandon ran cooling tests and parts ordering, Caden built the clinic web app and instruction site, and I designed and built everything electrical inside the box.</p>
+      </div>
+
+      <div class="step">
+        <p class="step-num">02 · Breadboard</p>
+        <h4>Start small: one sensor, one light</h4>
+        <p>I drew the first electronics diagram in week 7 and had a breadboard running the same week: a thermistor that blinks an LED once the sample goes above 0 °C. The point was to prove the idea of on-box indicators (is it cold, is it closed, which side to push) before committing to parts.</p>
+        <div class="pair">
+          <figure class="photo">
+            <img src="img/bio-02-diagram.jpg" alt="Whiteboard sketch of the first electronics diagram with lights, temperature, GPS, and a module around a central microcontroller" width="900" height="1200" loading="lazy">
+            <figcaption>The very first diagram, on a whiteboard.</figcaption>
+          </figure>
+          <figure class="photo">
+            <video src="img/bio-breadboard.mp4" poster="img/bio-breadboard-poster.jpg" width="406" height="720" autoplay muted loop playsinline aria-label="Breadboard test: an LED lights when the temperature sensor warms past 0 degrees Celsius"></video>
+            <figcaption>The breadboard test. Warm the sensor, the light comes on.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="step">
+        <p class="step-num">03 · Tracking</p>
+        <h4>Wiring a cellular GPS board to an ESP32</h4>
+        <p>The box needed to report from anywhere, not only on Wi-Fi. I picked a Waveshare SIM7080G (Cat-M / NB-IoT with GNSS) and wired it to an ESP32, which powers the modem on and reads GPS. By week 10, GPS coordinates were going to a web page. I soldered the main board with connectors for everything off-board so parts could be swapped, added addressable LEDs, and put headers on for the temperature probes and the drawer limit switch.</p>
+        <div class="pair">
+          <figure class="photo">
+            <img src="img/bio-03-esp32-sim.jpg" alt="ESP32 wired to the Waveshare SIM7080G board with jumper wires on a desk" width="900" height="1200" loading="lazy">
+            <figcaption>ESP32 talking to the SIM7080G for the first time.</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="img/bio-04-protoboard.jpg" alt="A hand-soldered protoboard with red and white wires and header pins" width="900" height="1200" loading="lazy">
+            <figcaption>The hand-soldered main board, with headers for everything off-board.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="step">
+        <p class="step-num">04 · Going cellular</p>
+        <h4>Debugging AT commands, one error at a time</h4>
+        <p>Getting data off the box over cellular took about two weeks. The modem got a GPS fix and an IP address, but HTTP requests to our ThingSpeak database kept failing with "operation not allowed." Caden and I logged every failed attempt on our Trello board and worked through the modem's responses until the requests went through. While we waited on the SIM, Caden wired my sensors straight to a laptop so the web app could show live temperature every 15 seconds.</p>
+        <p>The end result: the box sends temperature, GPS position, and drawer status over cellular with no Wi-Fi, and the clinic dashboard updates live.</p>
+        <figure class="photo wide">
+          <img src="img/bio-06-data.jpg" alt="SIM data usage dashboard showing small uploads over several days" width="1200" height="558" loading="lazy">
+          <figcaption>Proof it worked: the SIM's data usage once the box started reporting. About 70 KB uploaded.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <p class="step-num">05 · The final board</p>
+        <h4>A milled carrier board that fits the box</h4>
+        <p>For the final prototype I designed a carrier board in KiCad and had it milled at Duke. It holds the ESP32, the SIM7080G, the temperature sensor, limit switch, and LED connections, runs on battery with no USB, and mounts in the electronics bay Dai built into Prototype 4. I kept the main boards removable on purpose. That paid off when the Foundry ran out of ESP32s, because we could move the same boards between prototypes instead of buying new ones.</p>
+        <figure class="photo wide">
+          <img src="img/bio-07-board.jpg" alt="The ESP32, SIM7080G board, battery holder, and wiring on an orange 3D-printed mount" width="1200" height="693" loading="lazy">
+          <figcaption>The final electronics on their printed mount: ESP32, SIM7080G, battery, and the drawer switch.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <p class="step-num">06 · Testing</p>
+        <h4>What passed, and what didn't</h4>
+        <ul class="log">
+          <li><b>Cooling: pass.</b> The vial held at 1 °C for the full 90 minutes in a 70 °F room.</li>
+          <li><b>Ease of use: pass.</b> Five first-time users loaded the box in 3.2 minutes on average and rated it 4.7 out of 5.</li>
+          <li><b>Size and weight: pass.</b> 7.6 × 6.7 × 4 inches and 790 g, against an 8 × 8 × 4 inch, 1.5 kg limit.</li>
+          <li><b>Tracking: miss.</b> GPS error was 14 m. The client wanted 10 m, so tighter tracking went into future work.</li>
+          <li><b>Drag: miss.</b> We measured a drag coefficient of 0.48 against a 0.30 target. Also future work.</li>
+        </ul>
+        <figure class="photo">
+          <img src="img/bio-08-poster.jpg" alt="The team's final poster titled Drone-Mounted Saliva Sample Container, with sections on the problem, workflow, design, testing, and results" width="724" height="708" loading="lazy">
+          <figcaption>Our final poster. I wrote the electronics, tracking, and web app sections.</figcaption>
+        </figure>
+      </div>
+
     </section>
 
     <!-- Robotics rebuild -->

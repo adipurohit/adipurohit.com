@@ -36,7 +36,7 @@ Adi builds hardware and software for systems that sense, reason, and act in the 
 
 - [TASCopilot](https://adipurohit.com/#work): An LLM assistant that unifies the scientific tools neutron scattering researchers use at NIST NCNR. Built on a federated plugin architecture with MCP and RAG. Read-only by design, so the AI never touches instrument control. This reflects a safety-first approach to deploying AI on real lab equipment.
 - [Duke Aero Black Box](https://github.com/adipurohit/DukeAeroBlackBox): A flight data recorder PCB for Duke Aero's aircraft, designed in KiCad with a teammate.
-- [Biosample Drone](https://adipurohit.com/#work): A drone-mounted saliva sample container built by a four-person team (ABCDr1) for Duke EGR 101. Adi built the sample box sensors and electronics and designed the custom KiCad carrier board.
+- [Biosample Drone Box](https://adipurohit.com/portfolio/#biosample): A drone-mounted saliva sample container for the Duke Health RSiCC research group (Dr. Karin Reuter-Rice's pediatric concussion study), built by a four-person team (ABCDr1) in Duke EGR 101 to replace van pickups of up to 70 minutes per home. Adi owned the electronics: an ESP32 with a Waveshare SIM7080G Cat-M/NB-IoT and GNSS module that sends temperature, GPS position, and drawer status over cellular to a live clinic dashboard, on a custom KiCad carrier board milled at Duke. Results: vial held at 1 °C for 90 minutes, first-time users loaded it in 3.2 minutes on average (4.7/5 ease rating), 790 g within an 8 × 8 × 4 inch envelope. GPS error of 14 m against a 10 m target was documented as future work.
 
 ## Skills
 
