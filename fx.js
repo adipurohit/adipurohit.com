@@ -46,13 +46,21 @@
   /* ---------------- egg 1: chip boot sequence (click the logo 5 times) ---------------- */
   var mark = document.querySelector('.mark svg');
   if (mark) {
-    var clicks = 0, clickTimer;
-    mark.parentNode.addEventListener('click', function (e) {
+    var clicks = 0, clickTimer, link = mark.parentNode;
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
       clicks++;
       clearTimeout(clickTimer);
-      clickTimer = setTimeout(function () { clicks = 0; }, 900);
-      if (clicks >= 5) { e.preventDefault(); clicks = 0; boot(); }
-      else if (clicks >= 2) { e.preventDefault(); mark.classList.remove('zap'); void mark.offsetWidth; mark.classList.add('zap'); }
+      if (clicks >= 5) { clicks = 0; boot(); return; }
+      if (clicks >= 2) { mark.classList.remove('zap'); void mark.offsetWidth; mark.classList.add('zap'); }
+      clickTimer = setTimeout(function () {
+        // a single click still works like a normal home link
+        if (clicks === 1) {
+          if (location.pathname === '/') window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+          else location.href = link.getAttribute('href');
+        }
+        clicks = 0;
+      }, 380);
     });
   }
   function boot() {
