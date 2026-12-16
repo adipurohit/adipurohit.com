@@ -10,16 +10,36 @@
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
+/* Dark theme: follows the system unless the visitor picks a theme with the toggle */
+:root { color-scheme: light; }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111214;
-    --fg: #ececea;
-    --muted: #9a9ca3;
-    --line: #26282d;
-    --accent: #7ea2ff;
-    --card: #17181b;
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111214; --fg: #ececea; --muted: #9a9ca3; --line: #26282d; --accent: #7ea2ff; --card: #17181b;
   }
 }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111214; --fg: #ececea; --muted: #9a9ca3; --line: #26282d; --accent: #7ea2ff; --card: #17181b;
+}
+
+/* Theme toggle */
+.nav-right { display: flex; align-items: center; gap: 18px; }
+.theme-toggle {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg);
+  cursor: pointer; transition: border-color .15s, transform .2s;
+}
+.theme-toggle:hover { border-color: var(--muted); }
+.theme-toggle:active { transform: rotate(20deg); }
+.theme-toggle svg { width: 17px; height: 17px; }
+.theme-toggle .sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
+}
+:root[data-theme="dark"] .theme-toggle .sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .moon { display: none; }
 
 * { box-sizing: border-box; }
 
@@ -155,6 +175,7 @@ h2 {
 
 @media (max-width: 560px) {
   body { font-size: 16px; }
+  .nav-right { gap: 12px; }
   .hero { padding-top: 64px; padding-bottom: 52px; }
   .lede { font-size: 18px; }
   .nav nav { gap: 16px; }
@@ -198,8 +219,9 @@ h2 {
 /* ---------- Journal (portfolio) ---------- */
 .journal { --bg: #f7f4ee; --card: #fffdf9; --line: #e6dfd3; }
 @media (prefers-color-scheme: dark) {
-  .journal { --bg: #131210; --card: #1a1916; --line: #2b2925; }
+  :root:not([data-theme="light"]) .journal { --bg: #131210; --card: #1a1916; --line: #2b2925; }
 }
+:root[data-theme="dark"] .journal { --bg: #131210; --card: #1a1916; --line: #2b2925; }
 .journal h1.serif { font-size: clamp(36px, 7vw, 52px); line-height: 1.1; font-weight: 600; }
 .journal .big { font-size: clamp(32px, 6vw, 44px); margin: 0 0 8px; line-height: 1.1; }
 .dek { font-size: 19px; color: var(--muted); margin: 0 0 26px; font-family: "Newsreader", Georgia, serif; font-style: italic; }
