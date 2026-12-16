@@ -293,3 +293,24 @@ h2 {
 .embed { margin: 18px 0 6px; }
 .embed iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; display: block; background: #000; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
 .embed figcaption { font-size: 14.5px; color: var(--muted); margin-top: 10px; text-align: center; }
+
+.owned { margin: 18px 0 4px; padding: 14px 18px 8px; border: 1px dashed var(--line); border-radius: 10px; background: var(--card); }
+.owned-title { margin: 0 0 4px !important; }
+.owned ul { margin: 0 0 6px; padding-left: 20px; }
+.owned li { margin-bottom: 6px; font-size: 15.5px; }
+.diagram { margin: 18px 0 6px; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.diagram svg { width: 100%; height: auto; display: block; font-family: var(--sans); }
+.diagram figcaption { font-size: 14.5px; color: var(--muted); margin-top: 10px; text-align: center; }
+.d-box rect { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+.d-main rect { stroke: var(--accent); stroke-width: 2; }
+.d-ext rect { stroke-dasharray: 5 4; }
+.d-box text { fill: var(--fg); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.d-box text.d-sub { fill: var(--muted); font-size: 11.5px; font-weight: 400; }
+.d-line path { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+.d-line path.d-dash { stroke-dasharray: 5 4; }
+.d-arrowhead { fill: var(--muted); }
+.d-tag { fill: var(--accent); font-family: var(--mono); font-size: 11px; text-anchor: middle; }
+@media (max-width: 640px) {
+  .diagram { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .diagram svg { min-width: 620px; }
+}

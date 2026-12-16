@@ -177,10 +177,50 @@
         <p>Dr. Karin Reuter-Rice's lab at Duke Health studies concussions in children using saliva samples. Today a van drives out to collect each sample, which can mean a 70-minute round trip per home. Our job was a drone-mounted container that could replace that trip.</p>
         <p>The box had to fit within 8 × 8 × 4 inches, weigh under 1.5 kg, cost under $100 in parts, and keep samples at 4 °C or colder for 90 minutes. A family had to be able to load it from a QR code, and the clinic needed to see where it was and whether it was still cold.</p>
         <p>We were a team of four. Dai led the structure and CAD, Brandon ran cooling tests and parts ordering, Caden built the clinic web app and instruction site, and I designed and built everything electrical inside the box.</p>
+        <div class="owned">
+          <p class="owned-title"><span class="hand">what I owned</span></p>
+          <ul>
+            <li>The electronics architecture: picking the ESP32, the SIM7080G cellular and GPS board, the sensors, and the switches</li>
+            <li>Every circuit, from the first breadboard to the hand-soldered board to the milled KiCad board</li>
+            <li>Battery power and USB-C charging, sized to fit the box</li>
+            <li>Getting data off the box over LTE-M with Caden, and the board's firmware</li>
+            <li>Telling Dai what space, mounts, and openings the electronics needed in every prototype</li>
+          </ul>
+        </div>
       </div>
 
       <div class="step">
-        <p class="step-num">02 · Breadboard</p>
+        <p class="step-num">02 · The system</p>
+        <h4>How the pieces talk to each other</h4>
+        <p>Inside the box, an ESP32 reads two temperature probes and four limit switches, then hands everything to a SIM7080G modem. The modem gets a GPS fix and sends the readings over LTE-M to a ThingSpeak database every 60 seconds. Caden's clinic web app reads from that database and shows location, temperature, and battery live.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 720 300" role="img" aria-labelledby="sysTitle">
+            <title id="sysTitle">System diagram: battery and USB-C charger power a 5 volt carrier board with an ESP32. The ESP32 reads two temperature probes over I2C and four limit switches, and talks to a SIM7080G modem over serial. The modem sends data over LTE-M to ThingSpeak, which feeds the clinic web app.</title>
+            <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker></defs>
+            <g class="d-box"><rect x="16" y="24" width="150" height="56" rx="8"/><text x="91" y="48">Li-ion cell</text><text x="91" y="66" class="d-sub">1 cell, 3.3 to 4.2 V</text></g>
+            <g class="d-box"><rect x="16" y="122" width="150" height="56" rx="8"/><text x="91" y="146">USB-C charger</text><text x="91" y="164" class="d-sub">charge without opening</text></g>
+            <g class="d-box"><rect x="16" y="220" width="150" height="56" rx="8"/><text x="91" y="244">Boost converter</text><text x="91" y="262" class="d-sub">up to 5 V</text></g>
+            <g class="d-box d-main"><rect x="240" y="96" width="200" height="112" rx="10"/><text x="340" y="132">ESP32 carrier board</text><text x="340" y="152" class="d-sub">milled, single-sided</text><text x="340" y="170" class="d-sub">rev 2, my KiCad design</text><text x="340" y="188" class="d-sub">self-test firmware</text></g>
+            <g class="d-box"><rect x="240" y="8" width="200" height="50" rx="8"/><text x="340" y="30">2 × TC74 temp probes</text><text x="340" y="47" class="d-sub">I2C, separate buses</text></g>
+            <g class="d-box"><rect x="240" y="244" width="200" height="50" rx="8"/><text x="340" y="266">4 limit switch inputs</text><text x="340" y="283" class="d-sub">drawer open or closed</text></g>
+            <g class="d-box"><rect x="514" y="96" width="190" height="56" rx="8"/><text x="609" y="120">SIM7080G modem</text><text x="609" y="138" class="d-sub">LTE-M + GPS, outside antennas</text></g>
+            <g class="d-box d-ext"><rect x="514" y="190" width="190" height="44" rx="8"/><text x="609" y="217">ThingSpeak</text></g>
+            <g class="d-box d-ext"><rect x="514" y="252" width="190" height="44" rx="8"/><text x="609" y="279">Clinic web app (Caden)</text></g>
+            <g class="d-line">
+              <path d="M91 80 V122" marker-end="url(#ar)"/><path d="M91 178 V220" marker-end="url(#ar)"/>
+              <path d="M166 248 H200 V170 H240" marker-end="url(#ar)"/>
+              <path d="M340 58 V96" marker-end="url(#ar)"/><path d="M340 244 V208" marker-end="url(#ar)"/>
+              <path d="M440 124 H514" marker-end="url(#ar)"/>
+              <path d="M609 152 V190" marker-end="url(#ar)" class="d-dash"/><path d="M609 234 V252" marker-end="url(#ar)" class="d-dash"/>
+            </g>
+            <text x="477" y="116" class="d-tag">UART</text><text x="660" y="176" class="d-tag">every 60 s</text><text x="203" y="160" class="d-tag">5 V</text>
+          </svg>
+          <figcaption>The system I designed. Dashed lines go over the cellular network and internet.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <p class="step-num">03 · Breadboard</p>
         <h4>Start small: one sensor, one light</h4>
         <p>I drew the first electronics diagram in week 7 and had a breadboard running the same week: a thermistor that blinks an LED once the sample goes above 0 °C. The point was to prove the idea of on-box indicators (is it cold, is it closed, which side to push) before committing to parts.</p>
         <div class="pair">
@@ -196,7 +236,7 @@
       </div>
 
       <div class="step">
-        <p class="step-num">03 · Tracking</p>
+        <p class="step-num">04 · Tracking</p>
         <h4>Wiring a cellular GPS board to an ESP32</h4>
         <p>The box needed to report from anywhere, not only on Wi-Fi. I picked a Waveshare SIM7080G (Cat-M / NB-IoT with GNSS) and wired it to an ESP32, which powers the modem on and reads GPS. By week 10, GPS coordinates were going to a web page. I soldered the main board with connectors for everything off-board so parts could be swapped, added addressable LEDs, and put headers on for the temperature probes and the drawer limit switch.</p>
         <div class="pair">
@@ -212,7 +252,7 @@
       </div>
 
       <div class="step">
-        <p class="step-num">04 · Going cellular</p>
+        <p class="step-num">05 · Going cellular</p>
         <h4>Debugging AT commands, one error at a time</h4>
         <p>Getting data off the box over cellular took about two weeks. The modem got a GPS fix and an IP address, but HTTP requests to our ThingSpeak database kept failing with "operation not allowed." Caden and I logged every failed attempt on our Trello board and worked through the modem's responses until the requests went through. While we waited on the SIM, Caden wired my sensors straight to a laptop so the web app could show live temperature every 15 seconds.</p>
         <p>The end result: the box sends temperature, GPS position, and drawer status over cellular with no Wi-Fi, and the clinic dashboard updates live.</p>
@@ -223,7 +263,7 @@
       </div>
 
       <div class="step">
-        <p class="step-num">05 · The final board</p>
+        <p class="step-num">06 · The final board</p>
         <h4>A milled carrier board that fits the box</h4>
         <p>For the final prototype I designed a carrier board in KiCad and had it milled at Duke. Milling meant one copper layer, so I routed every trace on the bottom side and bridged the one crossing with a short top-side jumper. My earlier autorouted version used 98 vias and over 300 track segments. Rev 2 does the same job with 2 vias and 72 segments.</p>
         <p>The ESP32 DevKitC sits in the middle. An 8-pin header on the left takes the SIM7080G board. On the right, two 4-pin sockets take the temperature probes, each on its own pair of I2C pins with 4.7 kΩ pull-ups, and an 8-pin socket takes up to four limit switches, each with its own ground. Power comes in on a 5 V header at the top. The board runs on battery with no USB and mounts in the electronics bay Dai built into Prototype 4.</p>
@@ -243,7 +283,28 @@
       </div>
 
       <div class="step">
-        <p class="step-num">06 · Testing</p>
+        <p class="step-num">07 · Power and charging</p>
+        <h4>A battery you never have to take out</h4>
+        <p>The box has to run for a whole flight with no cable, and a family or clinic has to recharge it without opening the electronics bay. I built the power chain from three small boards: a single lithium cell in a holder, a USB-C charging board, and a converter that brings the cell up to the 5 V the carrier board expects. That 5 V comes in on its own header at the top of the board, so the battery pack unplugs in one move.</p>
+        <p>Dai built the Prototype 4 bay around the exact footprint of each power part: the cell holder at 75 × 21 × 21 mm, the USB-C charger at 28 × 18 mm, and the converter at 37 × 18 mm. The cellular and GPS antennas mount on the outside of the shell through M5 screw holes, which keeps the signal out of the insulated box.</p>
+        <p>The firmware can report battery percentage too: a resistor divider into one of the ESP32's analog pins, scaled from 3.3 V (empty) to 4.2 V (full).</p>
+      </div>
+
+      <div class="step">
+        <p class="step-num">08 · Firmware</p>
+        <h4>A board that tells you what's wrong</h4>
+        <p>Debugging the modem by hand taught me that a silent failure costs hours. So the rev 2 firmware runs a checklist every time it starts and prints PASS, WARN, or FAIL for each step: limit switches, both temperature probes, modem, SIM, signal, network, GPS, data, server, and upload. A failed step names what to check next, like the SIM's data plan or the antenna.</p>
+        <ul class="log">
+          <li><b>Two probes, auto-detected.</b> Each TC74 sensor sits on its own I2C bus. The code scans every address the chip can use, so swapping in a different probe needs no code change.</li>
+          <li><b>Eight fields per upload.</b> Sample temperature, second temperature, latitude, longitude, battery, speed, cell signal, and all four limit switches packed into one number.</li>
+          <li><b>Smarter GPS.</b> The first fix gets up to 3 minutes for a cold start, and after that each fix gets 30 seconds. The first upload skips GPS so the clinic sees the box come online fast.</li>
+          <li><b>LTE-M only.</b> Our SIM didn't support NB-IoT, so the modem is locked to LTE-M with the network settings applied in the order the chipmaker recommends.</li>
+          <li><b>A wiring test mode.</b> One command checks every signal line for shorts and confirms the pull-up resistors are getting 3.3 V, which also proves the top-side jumper is soldered.</li>
+        </ul>
+      </div>
+
+      <div class="step">
+        <p class="step-num">09 · Testing</p>
         <h4>What passed, and what didn't</h4>
         <ul class="log">
           <li><b>Cooling: pass.</b> The vial held at 1 °C for the full 90 minutes in a 70 °F room.</li>
@@ -259,7 +320,7 @@
       </div>
 
       <div class="step">
-        <p class="step-num">07 · The video</p>
+        <p class="step-num">10 · The video</p>
         <h4>Watch it work</h4>
         <p>Our final video for the client walks through the problem, the box, and the electronics in under three minutes.</p>
         <figure class="embed">
