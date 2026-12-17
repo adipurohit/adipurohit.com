@@ -1,0 +1,14 @@
+// Cloudflare Workers static-assets config for adipurohit.com.
+// Builds run `npx wrangler deploy` from the repo root on every push to main.
+{
+  "name": "adipurohit-com",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "adipurohit.com", "custom_domain": true }
+  ]
+}

@@ -13,10 +13,11 @@ Personal site for Aditya Purohit. Plain HTML and CSS, no build step.
 
 ## Deploy
 
-Hosted on Cloudflare Pages, connected to this repo. Every push to `main` redeploys the site.
+Hosted as a Cloudflare Worker with static assets (`adipurohit-com`), connected to this repo. Every push to `main` runs `npx wrangler deploy`, which reads `wrangler.jsonc`. That file serves `404.html` for missing pages and keeps the `adipurohit.com` custom domain. `.assetsignore` keeps repo-only files off the site.
 
-Cloudflare Pages settings:
+## Search and sharing
 
-- Framework preset: None
-- Build command: (leave empty)
-- Build output directory: `/`
+- `sitemap.xml` and `robots.txt` at the root. Update `lastmod` in the sitemap when a page changes.
+- Each page has a title, description, canonical link, Open Graph and Twitter tags, and JSON-LD.
+- Share cards: `og.jpg` (home) and `og-portfolio.jpg`, both 1200 x 630.
+- Photos live in `portfolio/img` as WebP, no larger than 1600 px on the long edge.
