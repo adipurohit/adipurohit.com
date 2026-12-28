@@ -9,36 +9,35 @@
   --bg: #f7f4ee;
   --paper: #fbf9f5;
   --fg: #173a40;
-  --muted: #52696e;
-  --faint: #8fa3a6;
-  --line: #d8d2c6;
+  /* one family of greys: ink mixed into paper, in both themes */
+  --muted: color-mix(in srgb, var(--fg) 74%, var(--bg));
+  --faint: color-mix(in srgb, var(--fg) 45%, var(--bg));
+  --line: color-mix(in srgb, var(--fg) 17%, var(--bg));
   --accent: #23978c;     /* links */
   --brand: #c2531c;      /* name, numbers, notes */
   --card: #fbf9f5;
   --shadow: rgba(23, 58, 64, .08);
   --max: 760px;
   /* type scale: use these instead of one-off sizes */
-  --fs-xs: 13px;
-  --fs-sm: 14px;
-  --fs-md: 15.5px;
+  --fs-xs: 14px;
+  --fs-sm: 15px;
+  --fs-md: 16px;
   --mono: "Courier Prime", "Courier New", ui-monospace, monospace;
   --sans: "Figtree", "Avenir Next", "Helvetica Neue", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #0e1d21; --paper: #132629; --fg: #e8e3d7; --muted: #98abac; --faint: #6c8285;
-    --line: #24393e; --accent: #4cc3b5; --brand: #e5803f; --card: #132629; --shadow: rgba(2, 12, 14, .45);
+    --bg: #0e1d21; --paper: #132629; --fg: #e8e3d7; --accent: #4cc3b5; --brand: #e5803f; --card: #132629; --shadow: rgba(2, 12, 14, .45);
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0e1d21; --paper: #132629; --fg: #e8e3d7; --muted: #98abac; --faint: #6c8285;
-  --line: #24393e; --accent: #4cc3b5; --brand: #e5803f; --card: #132629; --shadow: rgba(2, 12, 14, .45);
+  --bg: #0e1d21; --paper: #132629; --fg: #e8e3d7; --accent: #4cc3b5; --brand: #e5803f; --card: #132629; --shadow: rgba(2, 12, 14, .45);
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; scrollbar-gutter: stable; }
 body {
   margin: 0; background: var(--bg); color: var(--fg);
   font-family: var(--mono); font-size: 16px; line-height: 1.7;
@@ -83,7 +82,7 @@ h1, h2, h3, h4 { margin: 0; }
   display: inline-block; font-family: var(--mono); font-size: var(--fs-md); font-weight: 700; color: var(--muted);
   text-transform: none; letter-spacing: 0; margin: 0 0 26px; padding-bottom: 4px; border-bottom: 2px dashed var(--faint);
 }
-.hand { font-family: var(--mono); font-style: italic; color: var(--brand); font-size: max(13px, .95em); white-space: nowrap; }
+.hand { font-family: var(--mono); font-style: italic; color: var(--brand); font-size: max(14px, .95em); white-space: nowrap; }
 .hand::before { content: "// "; opacity: .7; }
 .text-link { font-family: var(--mono); font-size: var(--fs-md); }
 .serif { font-family: var(--sans); font-weight: 600; letter-spacing: -.02em; }
@@ -290,11 +289,18 @@ body:not(.journal) { --max: 920px; }
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), transform .6s cubic-bezier(.2,.7,.2,1) var(--d, 0ms); }
 .reveal.in { opacity: 1; transform: none; }
 
-body, .nav, .card, .proj-thumb, .round, .btn-gallery, .specs, .owned, .diagram, .photo img, .arch-frame, .focus div {
-  transition: background-color .35s ease, color .35s ease, border-color .35s ease;
+/* Theme changes use the circle wipe in theme.js, or switch at once. No part of the page fades on its own. */
+html.theming *, html.theming *::before, html.theming *::after { transition: none !important; }
+
+/* Content melts into the header as it scrolls under, instead of meeting a hard edge */
+.nav::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 20px; pointer-events: none;
+  background: linear-gradient(color-mix(in srgb, var(--bg) 92%, transparent), transparent);
+  opacity: 0; transition: opacity .3s ease;
 }
-.nav { transition: box-shadow .3s ease, background-color .35s ease; }
-.nav.scrolled { box-shadow: 0 6px 20px var(--shadow); }
+.nav.scrolled::after { opacity: 1; }
+.nav-inner { transition: border-color .3s ease; }
+.nav.scrolled .nav-inner { border-bottom-color: transparent; }
 .nav nav a { position: relative; }
 .nav nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
 .nav nav a:hover::after { transform: scaleX(1); }
