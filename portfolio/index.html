@@ -160,7 +160,7 @@
           <div>
             <p>The first motor housing had weak standoffs that wiggled and snapped off. The screw holes were too small and warped the plate when tightened, and the motors had too much room to move.</p>
             <p>The fix: I extended the standoffs up to the center cable hole for more surface area, moved the screws inward, and made the top standoffs one millimeter shorter. Now the top plate clamps the motors in place.</p>
-            <p class="aside"><span class="hand">fun fact</span> That morning I cut my hand on a gearbox prototype at 7 AM, which woke me up fast. That evening it opened again while I installed these motors. The red circle in 5C is my blood on the housing. Sweat and tears not pictured. (I cleaned it.)</p>
+            <p class="aside"><span class="hand">fun fact</span> That morning I cut my hand on a gearbox prototype at 7 AM, which woke me up fast. That evening the cut opened again while I installed these motors. The red circle in 5C is my blood on the housing. Sweat and tears not pictured. (I cleaned it.)</p>
           </div>
           <figure class="photo">
             <img src="img/rearm-05-motor-housing.webp" alt="CAD iterations of the motor housing and a photo with a small spot circled in red" width="456" height="660" loading="lazy">
@@ -183,7 +183,7 @@
       <div class="step">
         <p class="step-num">07 · Screen + firmware</p>
         <h4>The board fought back</h4>
-        <p>I printed an angled touchscreen mount for easier viewing and wiring. Then I spent a long time inside the firmware. Marlin runs on C, so I figured I could flash my own Arduino-based version. The board was more locked down than I expected. After a firmware update the screen talks to the board, and the arm runs from a simple touch interface. Next step: send G-code live from an external controller.</p>
+        <p>I printed an angled touchscreen mount for easier viewing and wiring. Then I spent a long time inside the firmware. Marlin is written in C++, so I figured I could flash my own Arduino-based version. The board was more locked down than I expected. After a firmware update, the screen talks to the board, and the arm runs from a simple touch interface. Next step: send G-code live from an external controller.</p>
         <figure class="photo">
           <img src="img/rearm-07-screen.webp" alt="CAD of the screen holder, firmware code, and the touchscreen running on the finished base" width="471" height="533" loading="lazy">
           <figcaption>Screen mount, a lot of code, and the payoff in 7D.</figcaption>
@@ -201,7 +201,7 @@
         <p class="step-num">09 · Showtime</p>
         <h4>RoboFest</h4>
         <p>I took ReArm to a RoboFest at a local elementary school. Kids kept walking up to ask, "What's that?" and everyone wanted a turn on the touchscreen. My favorite line to say all afternoon: "This whole thing was made on a 3D printer, except the string." We talked about using an arm like this to grab things in tight spaces, or for more flexible prosthetics.</p>
-        <blockquote class="pull">I wanted them to see you don't need a lot of money to build something cool, and that engineering is a way to express yourself, not only wires and code.</blockquote>
+        <blockquote class="pull">I wanted them to see that you don't need a lot of money to build something cool, and that engineering is a way to express yourself, not only wires and code.</blockquote>
       </div>
     </section>
 
@@ -226,7 +226,7 @@
       <div class="step">
         <p class="step-num">01 · The problem</p>
         <h4>Getting samples from a patient to a lab, by air</h4>
-        <p>Dr. Karin Reuter-Rice's lab at Duke Health studies concussions in children using saliva samples. Today a van drives out to collect each sample, which can mean a 70-minute round trip per home. Our job was a drone-mounted container that could replace that trip.</p>
+        <p>Dr. Karin Reuter-Rice's lab at Duke Health studies concussions in children using saliva samples. Today a van drives out to collect each sample, which can mean a 70-minute round trip per home. Our job was to design a drone-mounted container that could replace that trip.</p>
         <p>The box had to fit within 8 × 8 × 4 inches, weigh under 1.5 kg, cost under $100 in parts, and keep samples at 4 °C or colder for 90 minutes. A family had to be able to load it from a QR code, and the clinic needed to see where it was and whether it was still cold.</p>
         <p>We were a team of four. Dai led the structure and CAD, Brandon ran cooling tests and parts ordering, Caden built the clinic web app and instruction site, and I designed and built everything electrical inside the box.</p>
         <div class="owned">
@@ -361,7 +361,7 @@
       <div class="step">
         <p class="step-num">08 · Firmware</p>
         <h4>A board that tells you what's wrong</h4>
-        <p>Debugging the modem by hand taught me that a silent failure costs hours. So I wrote the rev 2 firmware to run a checklist every time it starts and prints PASS, WARN, or FAIL for each step: limit switches, both temperature probes, modem, SIM, signal, network, GPS, data, server, and upload. A failed step names what to check next, like the SIM's data plan or the antenna.</p>
+        <p>Debugging the modem by hand taught me that a silent failure costs hours. So I wrote the rev 2 firmware to run a checklist every time it starts and print PASS, WARN, or FAIL for each step: limit switches, both temperature probes, modem, SIM, signal, network, GPS, data, server, and upload. A failed step names what to check next, like the SIM's data plan or the antenna.</p>
         <ul class="log">
           <li><b>Two probes, auto-detected.</b> Each TC74 sensor sits on its own I2C bus. The code scans every address the chip can use, so swapping in a different probe needs no code change.</li>
           <li><b>Eight fields per upload.</b> Sample temperature, second temperature, latitude, longitude, battery, speed, cell signal, and all four limit switches packed into one number.</li>
@@ -510,7 +510,7 @@
         <h4>Small fixes that added up</h4>
         <p>I kept a change log for the team so anyone could see what changed, why, and whether it would need to change again. A few favorites:</p>
         <ul class="log">
-          <li><b>The spoon.</b> Apollo used a 6000 RPM motor to move balls into the shooter, which spun them unpredictably and stole power. I replaced it with a servo-driven scoop shaped around the ball. No extra spin, faster cycles, one less motor.</li>
+          <li><b>The spoon.</b> Apollo used a 6000 RPM motor to move balls into the shooter, which spun them unpredictably and stole power. I replaced it with a servo-driven scoop shaped around the ball. No extra spin, faster cycles, one fewer motor.</li>
           <li><b>Faster intake.</b> I swapped the 312 RPM intake motor for a 435 RPM one. More angular momentum means balls go up the ramp faster.</li>
           <li><b>Real side shields.</b> The store sold us 1/32" metal labeled 1/16". The new shields are actual 1/16" sheet. My dad and I cut them with an angle grinder and files, and I measured every hole off the goBILDA pattern.</li>
           <li><b>Brakes.</b> Other robots kept shoving us around. I wedged servos into the side channels to push cam-driven brake pads down. Hot glue on the pads adds grip, and rubber bands pull them back up.</li>
@@ -531,13 +531,13 @@
         <article class="card">
           <p class="card-tag">AI · Georgia Tech Create-X</p>
           <h4>Synopta AI</h4>
-          <p>In 9th grade biology, a gun threat put our school in lockdown. Sitting in the dark, I took apart a broken mouse dongle to calm down, and the copper traces inside got me hooked on electronics. Later, that day pushed me toward Synopta, a Create-X startup working on early weapon detection. I helped build AI models that spot concealed weapons on camera, and I taught myself PostgreSQL, Next.js, and Python frameworks along the way.</p>
+          <p>In ninth-grade biology, a gun threat put our school in lockdown. Sitting in the dark, I took apart a broken mouse dongle to calm down, and the copper traces inside got me hooked on electronics. That day later pushed me toward Synopta, a Create-X startup working on early weapon detection. I helped build AI models that spot concealed weapons on camera, and I taught myself PostgreSQL, Next.js, and Python frameworks along the way.</p>
         </article>
 
         <article class="card">
           <p class="card-tag">Robotics · FTC Team 22565</p>
           <h4>Rocket Robotics</h4>
-          <p>In middle school, FLL teams turned me down for being "too new." So I started my own robotics and engineering club in 8th grade. In high school I joined our FTC team, became CAD and design lead, and we won the Inspire III award twice. One season we were low on funding, so we built a gravity-actuated claw that still got the job done. <a class="text-link" href="#robotics">See the rebuild ↑</a></p>
+          <p>In middle school, FLL teams turned me down for being "too new." So I started my own robotics and engineering club in eighth grade. In high school I joined our FTC team, became CAD and design lead, and we won the Inspire III award twice. One season we were low on funding, so we built a gravity-actuated claw that still got the job done. <a class="text-link" href="#robotics">See the rebuild ↑</a></p>
         </article>
 
         <article class="card">
@@ -549,7 +549,7 @@
         <article class="card">
           <p class="card-tag">3D printing · for Grandma</p>
           <h4>Small fixes at home</h4>
-          <p>Some of my favorite prints are the small ones: pill dispensers that get around childproof lids for my grandmother, and a holder for her lotion bottle. I also helped keep my school's 3D printers running so other students could print their ideas.</p>
+          <p>Some of my favorite prints are the small ones: pill dispensers for my grandmother that get around childproof lids, and a holder for her lotion bottle. I also helped keep my school's 3D printers running so other students could print their ideas.</p>
         </article>
 
         <article class="card">
