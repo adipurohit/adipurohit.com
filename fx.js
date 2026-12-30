@@ -39,8 +39,8 @@
 
   /* ---------------- console hello ---------------- */
   try {
-    console.log('%c  ┌─┴─┴─┴─┐\n ─┤ ADI   ├─\n ─┤ v2.0  ├─\n  └─┬─┬─┬─┘', 'color:#c2531c;font-family:monospace;font-size:13px');
-    console.log('%cOh hey, you opened the console. Respect.\nThere are 4 secrets on this site. Press ? for a hint.\nWant to build something? contact.adi.purohit@gmail.com', 'color:#23978c;font-family:monospace');
+    console.log('%c  ┌─┴─┴─┴─┐\n ─┤ ADI   ├─\n ─┤ v2.0  ├─\n  └─┬─┬─┬─┘', 'color:#a35a00;font-family:monospace;font-size:13px');
+    console.log('%cOh hey, you opened the console. Respect.\nThere are 4 secrets on this site. Press ? for a hint.\nWant to build something? contact.adi.purohit@gmail.com', 'color:#106c3e;font-family:monospace');
   } catch (e) {}
 
   /* ---------------- egg 1: chip boot sequence (click the logo 5 times) ---------------- */
